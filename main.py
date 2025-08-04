@@ -4,6 +4,7 @@ from player import *
 from asteroids import *
 from asteroidfield import *
 from shot import *
+from highscore import *
 
 def main():
     pygame.init()
@@ -38,12 +39,13 @@ def main():
         for asteroid in asteroids:
             if asteroid.check_collision(player):
                 print("Game over!")
+                print(f"Score: {player.score}")
                 return
         
         for asteroid in asteroids:
             for bullet in shots:
                 if asteroid.check_collision(bullet):
-                    asteroid.split()
+                    asteroid.split(player)
                     bullet.kill()
 
         screen.fill((0,0,0))
